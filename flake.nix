@@ -17,15 +17,15 @@
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in
     {
-      # services.holy-ci; it fetches this release with services.holy-ci.releasesTokenFile.
+      # services.holy-ci; it fetches this release, with services.holy-ci.releasesTokenFile for a
+      # private releases repo.
       nixosModules.default = ./module.nix;
 
-      # The release unpacked, fetched with a read-only token at the path the docs use. The module
-      # doesn't use it; .override { src = …; } runs a tarball you downloaded instead.
+      # The release unpacked, fetched from its public download link. The module doesn't use it;
+      # .override { src = …; } runs a tarball you downloaded instead.
       packages.x86_64-linux.default = pkgs.callPackage ./package.nix {
         src = pkgs.callPackage ./fetch-release.nix {
           inherit (release) version assetUrl sha256;
-          tokenFile = "/run/secrets/holy-ci-releases";
         };
         inherit (release) version;
       };

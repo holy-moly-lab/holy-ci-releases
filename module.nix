@@ -81,8 +81,8 @@ in
       default = null;
       example = lib.literalExpression ''pkgs.callPackage "''${holy-ci}/package.nix" { src = ./holy-ci-0.4.0-linux-amd64.tar.gz; }'';
       description = ''
-        The HolyCI release to run. null fetches the release this module came with, using
-        releasesTokenFile. Set it to run a release tarball you downloaded yourself.
+        The HolyCI release to run. null fetches the release this module came with, with
+        releasesTokenFile when it is set. Set it to run a release tarball you downloaded yourself.
       '';
     };
 
@@ -93,7 +93,7 @@ in
       default =
         if cfg.package != null then
           cfg.package
-        else if release != null && cfg.releasesTokenFile != null then
+        else if release != null then
           pkgs.callPackage ./package.nix {
             src = pkgs.callPackage ./fetch-release.nix {
               inherit (release) version assetUrl sha256;
@@ -107,7 +107,8 @@ in
     };
 
     releasesTokenFile = secretPath ''
-      A file holding a GitHub token with Contents: read on holy-moly-lab/holy-ci-releases only,
+      Only for a private releases repo, such as a fork's. null downloads the release from its
+      public link. A file holding a GitHub token with Contents: read on the releases repo only,
       used to download the release when the system builds. Every build on this host can read it
       (it is added to nix.settings.extra-sandbox-paths), so give it no other access, and let the
       build users read it. Before the first build on a new host, add it to extra-sandbox-paths by
@@ -244,11 +245,7 @@ in
       }
       {
         assertion = cfg.finalPackage != null;
-        message =
-          if release == null then
-            "services.holy-ci.package isn't set, and this copy of the module names no release to fetch: set it to a HolyCI release's package."
-          else
-            "services.holy-ci.releasesTokenFile isn't set: set it to fetch HolyCI ${release.version}, or set services.holy-ci.package to a release you downloaded.";
+        message = "services.holy-ci.package isn't set, and this copy of the module names no release to fetch: set it to a HolyCI release's package.";
       }
       {
         assertion = githubMissing == [ ] || lib.length githubMissing == lib.length (lib.attrNames github);
