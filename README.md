@@ -1,11 +1,11 @@
 # HolyCI releases
 
 HolyCI's releases for linux/amd64, and the NixOS flake of each one. This commit is the flake of
-HolyCI 0.1.0, tagged `v0.1.0`. The default branch is the flake of the latest stable
+HolyCI 0.1.1, tagged `v0.1.1`. The default branch is the flake of the latest stable
 release, so an input without a tag follows it.
 
 ```nix
-inputs.holy-ci.url = "github:holy-moly-lab/holy-ci-releases/v0.1.0";
+inputs.holy-ci.url = "github:holy-moly-lab/holy-ci-releases/v0.1.1";
 inputs.holy-ci.inputs.nixpkgs.follows = "nixpkgs";
 ```
 

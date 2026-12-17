@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "tarball": "holy-ci-0.1.0-linux-amd64.tar.gz",
-  "sha256": "3d0f296ce3a042013cf48f58c5fd5902fd29017008ee90ebe490a60ead6fe0dd",
-  "assetUrl": "https://api.github.com/repos/holy-moly-lab/holy-ci-releases/releases/assets/895289080"
+  "version": "0.1.1",
+  "tarball": "holy-ci-0.1.1-linux-amd64.tar.gz",
+  "sha256": "aa72e97783f80f9ed9a10567ab47efaed61b665e1fa1949ac307395483f3c9f2",
+  "assetUrl": "https://api.github.com/repos/holy-moly-lab/holy-ci-releases/releases/assets/895598226"
 }
